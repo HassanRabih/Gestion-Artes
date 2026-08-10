@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Sistema Gestión de Artes</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/dashboard.css">
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <a href="Dashboard.html" class="logo-link" aria-label="Ir al dashboard">
+            <img src="Img/Logo2.png" alt="Logo Etipress" class="logo">
+        </a>
+        <nav>
+            <ul>
+                <li><a href="Dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="Clientes.html">Clientes</a></li>
+                <li><a href="Productos.html">Productos</a></li>
+                <li><a href="Solicitudes.html">Solicitudes</a></li>
+                <li><a href="Artes.html">Artes</a></li>
+                <li><a href="Reportes.html">Reportes</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="contenido">
+        <header class="encabezado">
+            <h1>ETIPRESS</h1>
+            <div class="usuario">Nombre de usuario</div>
+        </header>
+        <section class="cards-container">
+            <div class="card">
+                <h3>Artes pendientes</h3>
+                <p id="pendientes-count">12</p>
+            </div>
+            <div class="card">
+                <h3>Aprobados</h3>
+                <p id="aprobados-count">35</p>
+            </div>
+            <div class="card">
+                <h3>Rechazados</h3>
+                <p id="rechazados-count">2</p>
+            </div>
+            <div class="card">
+                <h3>En proceso</h3>
+                <p id="proceso-count">10</p>
+            </div>
+        </section>
+
+        <!-- Nueva sección: gráficas y lista de solicitudes -->
+        <section class="dashboard-grid">
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h4>Estado de solicitudes</h4>
+                    <canvas id="statusChart" style="height:220px;"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Artes en el tiempo</h4>
+                    <canvas id="trendChart" style="height:220px;"></canvas>
+                </div>
+            </div>
+            <aside class="recent-solicitudes">
+                <h4>Solicitudes recientes</h4>
+                <table class="tabla-solicitudes">
+                    <thead>
+                        <tr>
+                            <th>Solicitud</th>
+                            <th>Cliente</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1001</td>
+                            <td>Cliente ABC</td>
+                            <td><span class="chip chip-alta">Alta</span></td>
+                            <td><span class="chip chip-pendiente">Pendiente</span></td>
+                        </tr>
+                        <tr>
+                            <td>1002</td>
+                            <td>Cliente XYZ</td>
+                            <td><span class="chip chip-media">Media</span></td>
+                            <td><span class="chip chip-aprobado">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td>1003</td>
+                            <td>Cliente LMN</td>
+                            <td><span class="chip chip-baja">Baja</span></td>
+                            <td><span class="chip chip-rechazado">Rechazado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </aside>
+        </section>
+
+        <!-- Scripts para gráficas (Chart.js) -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            // Datos tomados de los contadores mostrados en las tarjetas
+            const pendientes = Number(document.getElementById('pendientes-count').textContent) || 0;
+            const aprobados = Number(document.getElementById('aprobados-count').textContent) || 0;
+            const rechazados = Number(document.getElementById('rechazados-count').textContent) || 0;
+            const enProceso = Number(document.getElementById('proceso-count').textContent) || 0;
+
+            const chartBaseOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 400 },
+                layout: { padding: { top: 8, bottom: 6 } }
+            };
+
+            // Obtener paleta desde variables CSS para mantener la identidad de color
+            const styles = getComputedStyle(document.documentElement);
+            const palette = [
+                (styles.getPropertyValue('--warning') || '#F6C26B').trim(),
+                (styles.getPropertyValue('--success') || '#A3E635').trim(),
+                (styles.getPropertyValue('--danger') || '#FB7185').trim(),
+                (styles.getPropertyValue('--info') || '#60A5FA').trim(),
+            ];
+
+            function hexToRgba(hex, alpha){
+                try{
+                    const h = hex.replace('#','').trim();
+                    const bigint = parseInt(h,16);
+                    const r = (bigint >> 16) & 255;
+                    const g = (bigint >> 8) & 255;
+                    const b = bigint & 255;
+                    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                }catch(e){ return `rgba(230,145,56,${alpha})`; }
+            }
+
+            // Gráfica de estado (doughnut)
+            const ctxStatus = document.getElementById('statusChart').getContext('2d');
+            const statusCanvas = document.getElementById('statusChart');
+            statusCanvas.width = 320;
+            statusCanvas.height = 220;
+            new Chart(ctxStatus, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Pendientes','Aprobados','Rechazados','En proceso'],
+                    datasets: [{
+                        data: [pendientes, aprobados, rechazados, enProceso],
+                        backgroundColor: palette,
+                        borderWidth: 0
+                    }]
+                },
+                options: Object.assign({}, chartBaseOptions, { plugins: { legend: { position: 'bottom' } } })
+            });
+
+            // Gráfica de tendencia (línea)
+            const ctxTrend = document.getElementById('trendChart').getContext('2d');
+            const trendCanvas = document.getElementById('trendChart');
+            trendCanvas.width = 320;
+            trendCanvas.height = 220;
+            const accent = (styles.getPropertyValue('--accent') || '#E69138').trim();
+            new Chart(ctxTrend, {
+                type: 'line',
+                data: {
+                    labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Artes creadas',
+                        data: [8, 12, 10, 15, 18, 20],
+                        borderColor: accent,
+                        backgroundColor: hexToRgba(accent, 0.08),
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3
+                    }]
+                },
+                options: Object.assign({}, chartBaseOptions, { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } })
+            });
+        </script>
+    </main>
+</div>
+</body>
+</html>

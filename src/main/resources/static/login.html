@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Gestión de Artes - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/estilos.css">
+   </head>
+<body>
+    <div class="contenedor-login">
+        <div class="lado-izquierdo">
+            <div class="capa-naranja">
+                <a href="Dashboard.html" aria-label="Ir al dashboard">
+                    <img src="Img/Logo2.png" class="logo" alt="Logo Etipress">
+                </a>
+            </div>
+        </div>
+        <div class="lado-derecho">
+            <h1>Bienvenido</h1>
+            <p class="subtitulo">Inicia sesión para continuar</p>
+            <form>
+                <label>Correo electrónico</label>
+                <div class="input-group mb-4">
+                    <span class="input-group-text">
+                        <i class="bi bi-person-fill"></i>
+                    </span>
+                    <input type="email" id="correo" class="form-control" placeholder="Ingrese su correo" required> 
+                </div>
+                <label>Contraseña</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text">
+                        <i class="bi bi-lock-fill"></i>
+                    </span>
+                    <input type="password" id="contrasena" class="form-control" placeholder="Ingrese su contraseña" required>
+                </div>
+                <a href="#" class="recuperar">¿Olvidaste tu contraseña?</a>
+                <button class="btn-login">Iniciar sesión</button>
+            </form>
+        </div>
+    </div>
+    <script src="js/login.js"></script>
+</body>
+</html>
