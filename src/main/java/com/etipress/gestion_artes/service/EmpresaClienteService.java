@@ -33,6 +33,11 @@ public class EmpresaClienteService implements IDao<EmpresaClienteDTO, Long> {
 
     @Override
     public Optional<EmpresaClienteDTO> guardar(EmpresaClienteDTO dto) {
+        
+        if (empresaClienteRepository.findByNit(dto.getNit()).isPresent()) {
+            return Optional.empty();
+        }
+
         EmpresaCliente empresa = toEntity(dto);
         return Optional.of(toDTO(empresaClienteRepository.save(empresa)));
     }

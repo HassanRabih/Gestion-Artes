@@ -35,39 +35,64 @@
         </header>
         <div class="barra-superior">
             <input type="text" placeholder="Buscar cliente" class="buscador">
-            <button class="btn-agregar">Agregar cliente</button>
+            <button id="btnAgregarCliente" class="btn-agregar">Agregar cliente</button>
         </div>
+<div id="formularioCliente" style="display: none;">
+        <h2>Registrar cliente</h2>
+
+         <form id="formCliente">
+
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Nombre"
+            required
+        >
+
+        <input
+            type="text"
+            id="nit"
+            placeholder="NIT"
+            required
+        >
+
+        <input
+            type="text"
+            id="direccion"
+            placeholder="Dirección"
+        >
+
+        <input
+            type="text"
+            id="telefono"
+            placeholder="Teléfono"
+        >
+
+        <button type="submit">Guardar cliente</button>
+
+        <button type="button" id="btnCancelarCliente">
+            Cancelar
+        </button>
+
+    </form>
+</div>
         <table class="tabla-clientes">
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>NOMBRE</th>
-                    <th>CEDULA</th>
+                    <th>NIT</th>
                     <th>CONTACTO</th>
                     <th></th>
                     <th></th>
                 </tr>
             </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Juan Perez</td>
-                    <td>1.045.457</td>
-                    <td>325675645</td>
-                    <td><button class="btn-editar">Editar</button></td>
-                    <td><button class="btn-eliminar">Eliminar</button></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Camila Roman</td>
-                    <td>1.045.345</td>
-                    <td>325675645</td>
-                    <td><button class="btn-editar">Editar</button></td>
-                    <td><button class="btn-eliminar">Eliminar</button></td>
-                </tr>
+            <tbody id="tablaClientes">
+               
             </tbody>
         </table>
     </main>
 </div>
+<script src="js/clientes.js"></script>
 </body>
 </html>
