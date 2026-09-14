@@ -24,6 +24,7 @@
                 <li><a href="Solicitudes.html" class="active">Solicitudes</a></li>
                 <li><a href="Artes.html">Artes</a></li>
                 <li><a href="Reportes.html">Reportes</a></li>
+                <li><a href="Usuarios.html">Usuarios</a></li>
             </ul>
         </nav>
     </aside>
@@ -120,7 +121,8 @@
     const table = document.querySelector('.tabla-solicitudes tbody');
 
     function normalize(s){ return (s||'').toString().toLowerCase(); }
-n    function applyFilters(){
+
+n    function applyFilters(){
         const q = normalize(searchInput && searchInput.value);
         const state = filterSelect && filterSelect.value;
         Array.from(table.rows).forEach(row=>{

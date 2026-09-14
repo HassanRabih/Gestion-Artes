@@ -49,6 +49,7 @@ body {
     position: sticky;
     top: 0;
     height: 100vh;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     box-shadow: 4px 0 24px rgba(230, 145, 56, 0.15);
